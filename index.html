@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>𝚃𝚘𝚡𝚒𝚌 — پشتیبانی (نهایی)</title>
+
+<!-- فونت‌ها -->
+<link rel="stylesheet" type="text/css" href="//api.bfont.ir/koodak-mitra-traffic-badr-jadid-titr-roya-nazanin.min.css"/>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+
+<style>
+:root{
+  --bg-1:#040007; --bg-2:#020217;
+  --neon-c:#00bfff; --neon-p:#b300ff;
+  --glass: rgba(255,255,255,0.03);
+  --radius:12px;
+  --chat-w:380px; --chat-h:520px;
+  --font-default: "Vazir", sans-serif;
+  --accent-grad: linear-gradient(90deg,var(--neon-c),var(--neon-p));
+}
+*{box-sizing:border-box}
+html,body{
+  height:100%;margin:0;padding:0;direction:rtl;
+  font-family:var(--font-default);
+  background:linear-gradient(270deg,var(--bg-1),var(--bg-2),#0b0015,var(--bg-1));
+  background-size:600% 600%;animation:gradBG 20s linear infinite;color:#eaf3ff
+}
+@keyframes gradBG{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+a{color:inherit;text-decoration:none}
+
+/* neon logo */
+.neon-wrap{position:fixed;top:26px;left:50%;transform:translateX(-50%);z-index:220;pointer-events:none}
+.neon-logo{
+  font-family:'Titr',sans-serif;
+  font-size:3.0rem;letter-spacing:6px;color:#fff;
+  -webkit-text-stroke:1px rgba(255,255,255,0.06);
+  text-shadow:0 0 3px rgba(255,255,255,0.9),0 0 10px var(--neon-c),0 0 26px var(--neon-p);
+  transform:translateZ(0);
+  filter:drop-shadow(0 6px 10px rgba(0,191,255,0.12));
+  position:relative;
+}
+.neon-logo::after{content:attr(data-text);position:absolute;left:0;top:0;color:transparent;
+  text-shadow:0 0 12px rgba(255,255,255,0.9),0 0 22px var(--neon-c),0 0 48px var(--neon-p);
+  filter:blur(8px) saturate(120%);opacity:.95;z-index:-1;pointer-events:none;
+}
+
+/* left menu button */
+.menu-btn{
+  position:fixed;top:18px;left:18px;z-index:210;
+  background:#000;color:var(--neon-c);
+  border:2px solid var(--neon-c);
+  padding:10px 14px;font-size:1.02rem;
+  border-radius:12px;cursor:pointer;
+  box-shadow:0 6px 30px rgba(0,0,0,0.6);
+}
+.menu-btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(179,0,255,0.12)}
+
+/* sidebar (left) */
+.sidebar {
+  position: fixed;
+  left: calc(-100% - 30px);
+  top: 0;
+  height: 100%;
+  width: 320px;
+  padding-top: 88px;
+  background: rgba(10, 10, 20, 0.92);
+  backdrop-filter: blur(14px);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: none;
+  z-index: 205;
+  transition: left 0.36s cubic-bezier(.2,.9,.24,1);
+  display: flex;
+  flex-direction: column;
+}
+.sidebar.open { left: 0; }
+.sidebar .close-side {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+.sidebar .close-side:hover { color: var(--neon-c); }
+.sidebar-header {
+  padding: 12px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.sidebar h3 { margin: 0; font-family: 'Titr'; font-size: 1.1rem; color: #fff; }
+.sidebar p { margin: 4px 0 0; color: #9fcfff; font-size: .9rem; }
+.nav-list { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px;
+  border-radius: 10px; color: #dfefff; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.03); transition: all .2s ease;
+  background: rgba(255,255,255,0.02);
+}
+.nav-item:hover {
+  transform: translateX(6px);
+  background: linear-gradient(90deg, rgba(0,191,255,0.08), rgba(179,0,255,0.08));
+  box-shadow: 0 0 12px rgba(0,191,255,0.12);
+}
+.nav-item .ico { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); }
+
+/* footer removed */
+.sidebar-footer { display: none !important; }
+
+/* chat toggle */
+.chat-toggle{position: fixed; right: 24px; bottom: 24px; width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(145deg, rgba(0,191,255,0.12), rgba(179,0,255,0.12)); display:flex;align-items:center;justify-content:center; box-shadow: 0 18px 50px rgba(0,0,0,0.75); z-index:220; cursor: pointer; border: 2px solid rgba(255,255,255,0.06)}
+.chat-toggle img{width:54px;height:54px;border-radius:10px;object-fit:cover;filter:drop-shadow(0 0 8px rgba(0,191,255,0.25))}
+
+/* chat window */
+.chat-window{position:fixed;right:24px;bottom:110px;width:var(--chat-w);height:var(--chat-h);max-width:calc(100% - 48px);background:linear-gradient(180deg, rgba(6,6,8,0.98), rgba(2,2,4,0.98));border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,0.75);overflow:hidden;display:flex;flex-direction:column;z-index:225;border:1px solid rgba(255,255,255,0.04);transform:translateY(12px);opacity:0;pointer-events:none;transition:transform .26s cubic-bezier(.2,.9,.28,1),opacity .26s ease}
+.chat-window.open{transform:translateY(0);opacity:1;pointer-events:auto}
+
+/* chat header (close left) */
+.chat-header{padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.03);position:relative}
+.close-chat{position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;padding:6px;border-radius:6px}
+.close-chat:hover{background:rgba(255,255,255,0.05);color:var(--neon-c)}
+.chat-title{margin:0 auto;font-weight:800;color:#fff;display:flex;align-items:center;gap:10px;font-size:1rem}
+
+/* body/messages */
+.chat-body{padding:12px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg, rgba(255,255,255,0.00), rgba(255,255,255,0.01))}
+.msg{max-width:80%;padding:10px 12px;border-radius:10px;line-height:1.4;font-size:0.95rem;word-break:break-word}
+.msg.user{align-self:flex-end;background:linear-gradient(180deg,#062a2f,#0a3945);color:#dff6ff;border:1px solid rgba(0,191,255,0.06)}
+.msg.bot{align-self:flex-start;background:linear-gradient(180deg,#0c0c12,#130417);color:#eef1ff;border:1px solid rgba(179,0,255,0.08)}
+.typing{display:inline-flex;gap:6px;align-items:center;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+.typing .dot{width:6px;height:6px;border-radius:50%;background:linear-gradient(180deg,var(--neon-p),var(--neon-c));opacity:0;animation:blink 1s infinite}
+.typing .dot:nth-child(1){animation-delay:0s}
+.typing .dot:nth-child(2){animation-delay:0.12s}
+.typing .dot:nth-child(3){animation-delay:0.24s}
+@keyframes blink{0%{opacity:0.08;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}100%{opacity:0.08;transform:translateY(0)}}
+
+/* input */
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+.chat-input input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff;outline:none}
+.chat-input button{padding:10px 14px;border-radius:10px;border:none;background:var(--accent-grad);color:#000;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(179,0,255,0.06)}
+
+/* modal ساده */
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,2,6,0.6);backdrop-filter:blur(4px);display:none;z-index:260;align-items:center;justify-content:center}
+.modal-backdrop.show{display:flex}
+.modal{width:min(720px,94%);background:linear-gradient(180deg, rgba(10,6,14,0.98), rgba(2,2,6,0.98));border-radius:14px;padding:22px;border:1px solid rgba(179,0,255,0.12);box-shadow:0 40px 120px rgba(0,0,0,0.8)}
+.modal h3{margin:0;font-family:'Titr';font-size:1.1rem;color:#fff}
+.btn{padding:8px 14px;border:none;border-radius:8px;background:var(--accent-grad);font-weight:700;color:#000;cursor:pointer}
+.btn.secondary{background:rgba(255,255,255,0.08);color:#fff}
+.btn:hover{opacity:0.9}
+.form-note{font-size:0.9rem;color:#bfeaff;margin-top:6px}
+
+/* responsive */
+@media (max-width:720px){ .sidebar{width:92vw} .neon-logo{font-size:2rem} .chat-window{left:12px; right:12px; bottom:18px; width:auto; height:64vh; border-radius:14px} .chat-toggle{right:18px;bottom:18px} }
+</style>
+</head>
+<body>
+
+<!-- neon logo -->
+<div class="neon-wrap"><div class="neon-logo" id="neonLogo" data-text="𝚃𝚘𝚡𝚒𝚌">𝚃𝚘𝚡𝚒𝚌</div></div>
+
+<!-- left menu -->
+<button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰ منو</button>
+<aside class="sidebar" id="sidebar" aria-hidden="true" role="navigation">
+  <button class="close-side" id="closeSide" aria-label="بستن منو">×</button>
+  <div class="sidebar-header">
+    <h3>TOXIC — منو</h3>
+    <p>ورود به پنل مدیریت</p>
+  </div>
+  <nav class="nav-list" aria-label="ناوبری">
+    <div class="nav-item" id="openAdminBtn" role="button" tabindex="0"><div class="ico">⚙️</div><div>پنل مدیریت</div></div>
+  </nav>
+  <!-- footer removed -->
+</aside>
+
+<!-- chat toggle -->
+<div class="chat-toggle" id="chatToggle" role="button" aria-pressed="false" aria-label="باز کردن چت">
+  <img src="https://s34.picofile.com/file/8487722500/Picsart_25_10_24_20_18_02_180.png" alt="bot">
+</div>
+
+<!-- chat window -->
+<section class="chat-window" id="chatWindow" role="region" aria-hidden="true" aria-label="چت پشتیبانی">
+  <header class="chat-header">
+    <button class="close-chat" id="closeChatBtn" aria-label="بستن چت">×</button>
+    <div class="chat-title"><span>𝚃𝚌 𝙲𝚊𝚝</span></div>
+  </header>
+
+  <div class="chat-body" id="chatBody" role="log" aria-live="polite"></div>
+
+  <div class="chat-input">
+    <input id="chatInput" type="text" placeholder="پیامت رو اینجا بنویس..." aria-label="ورودی پیام">
+    <button id="sendBtn" aria-label="ارسال پیام">ارسال</button>
+  </div>
+</section>
+
+<!-- admin modal (API key UI removed) -->
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-header" style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+      <h3 id="adminTitle">پنل مدیریت — TOXIC</h3>
+    </div>
+
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:12px">
+      <div id="adminPanelUI" style="display:block">
+        <label style="font-weight:700">حالت ربات</label>
+        <select id="modeSelect" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff">
+          <option>ساده و رسمی</option><option>بازیگوش</option><option>صمیمی</option><option>روانشناس</option><option>شاخ</option>
+        </select>
+
+        <label style="font-weight:700;margin-top:10px">فونت سایت</label>
+        <select id="fontSelectModal" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff">
+          <option value="">پیشفرض (Vazir)</option>
+          <option value="Koodak">کودک</option>
+          <option value="Mitra">میترا</option>
+          <option value="Traffic">ترافیک</option>
+          <option value="Badr">بدر</option>
+          <option value="Jadid">جدید</option>
+          <option value="Titr">تیتر</option>
+          <option value="Roya">رویا</option>
+          <option value="Nazanin">نازنین</option>
+        </select>
+
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button class="btn" id="saveSettingsBtn">ذخیره تنظیمات</button>
+          <button class="btn secondary" id="adminCloseBtn">بستن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ------------------ تنظیمات و کلیدها (localStorage keys) ------------------ */
+const LS_MODE_KEY = 'toxic_bot_mode_v1';
+const LS_FONT_KEY = 'toxic_font_choice_v1';
+
+// ==========================
+// API KEY (manual): وارد کن اینجا
+// ==========================
+// لطفاً کلید OpenAI خود را دستی در این متغیر قرار بده.
+// نمونه: const MANUAL_API_KEY = 'sk-...';
+// اگر خالی باشد، ربات از پاسخ fallback (لوکال) استفاده می‌کند.
+const MANUAL_API_KEY = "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"; // <<< اینجا کلیدت رو قرار بده
+
+// مدل مورد استفاده: می‌تونی این مقدار رو به 'gpt-4-mini' یا هر مدل دیگری تغییر بدی
+const MODEL_NAME = 'gpt-4o-mini';
+
+let botMode = localStorage.getItem(LS_MODE_KEY) || 'ساده و رسمی';
+let botActive = true;
+
+/* عناصر UI */
+const menuBtn = document.getElementById('menuBtn');
+const sidebar = document.getElementById('sidebar');
+const closeSide = document.getElementById('closeSide');
+const openAdminBtn = document.getElementById('openAdminBtn');
+
+menuBtn.addEventListener('click', ()=> {
+  sidebar.classList.toggle('open');
+  sidebar.setAttribute('aria-hidden', !sidebar.classList.contains('open'));
+});
+closeSide.addEventListener('click', ()=> {
+  sidebar.classList.remove('open');
+  sidebar.setAttribute('aria-hidden','true');
+});
+openAdminBtn.addEventListener('click', ()=> openAdminModal());
+
+/* modal & admin elements */
+const modalBackdrop = document.getElementById('modalBackdrop');
+const adminPanelUI = document.getElementById('adminPanelUI');
+const adminCloseBtn = document.getElementById('adminCloseBtn');
+const modeSelect = document.getElementById('modeSelect');
+const fontSelectModal = document.getElementById('fontSelectModal');
+const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+
+function openAdminModal(){
+  modalBackdrop.classList.add('show'); modalBackdrop.setAttribute('aria-hidden','false');
+  initAdminPanel();
+  setTimeout(()=> { if (fontSelectModal) fontSelectModal.focus(); }, 200);
+}
+function closeAdminModal(){ modalBackdrop.classList.remove('show'); modalBackdrop.setAttribute('aria-hidden','true'); }
+
+/* کلیک بیرون مدال برای بستن */
+modalBackdrop.addEventListener('click', (e)=> { if (e.target === modalBackdrop) closeAdminModal(); });
+
+/* زمانی که پنل باز شد مقدارها را بارگذاری کن */
+function initAdminPanel(){
+  adminPanelUI.style.display='block';
+  modeSelect.value = localStorage.getItem(LS_MODE_KEY) || botMode;
+  fontSelectModal.value = localStorage.getItem(LS_FONT_KEY) || '';
+}
+
+/* ذخیره تنظیمات پایه (حالت ربات، فونت) */
+saveSettingsBtn.addEventListener('click', ()=> {
+  const m = modeSelect.value; setMode(m, true);
+  const f = fontSelectModal.value || '';
+  applyFont(f);
+  toast('تنظیمات ذخیره شد');
+});
+
+/* apply font mapping */
+const FONT_MAP = {
+  "": "Vazir, sans-serif",
+  "Koodak": "'Koodak', Vazir, sans-serif",
+  "Mitra": "'Mitra', Vazir, sans-serif",
+  "Traffic": "'Traffic', Vazir, sans-serif",
+  "Badr": "'Badr', Vazir, sans-serif",
+  "Jadid": "'Jadid', Vazir, sans-serif",
+  "Titr": "'Titr', Vazir, sans-serif",
+  "Roya": "'Roya', Vazir, sans-serif",
+  "Nazanin": "'Nazanin', Vazir, sans-serif"
+};
+function applyFont(key){
+  const family = FONT_MAP[key] || FONT_MAP[""];
+  document.documentElement.style.setProperty('--font-default', family);
+  document.body.style.fontFamily = family;
+  localStorage.setItem(LS_FONT_KEY, key || '');
+}
+
+/* mode management */
+function setMode(mode, notify=true){
+  botMode = mode;
+  localStorage.setItem(LS_MODE_KEY, mode);
+  if (notify) toast('حالت ربات: ' + mode);
+}
+
+/* neon flicker (light) */
+(function neonFlicker(){
+  const neon = document.getElementById('neonLogo');
+  if(!neon) return;
+  function rnd(a,b){return Math.floor(Math.random()*(b-a))+a;}
+  function doFlick(cls,dur){ neon.classList.add(cls); setTimeout(()=> neon.classList.remove(cls), dur); }
+  function maybe(){ const r=Math.random(); if (r<0.12) doFlick('neon-flick-strong', rnd(80,220)); else if(r<0.4) doFlick('neon-flick-mid', rnd(40,120)); else if(r<0.85) doFlick('neon-flick-small', rnd(20,80)); }
+  setInterval(maybe, 1200 + Math.floor(Math.random()*2400));
+})();
+
+/* ------------------ چت و تماس با OpenAI (GPT-4 mini) ------------------ */
+const chatToggle = document.getElementById('chatToggle');
+const chatWindow = document.getElementById('chatWindow');
+const closeChatBtn = document.getElementById('closeChatBtn');
+const chatBody = document.getElementById('chatBody');
+const chatInput = document.getElementById('chatInput');
+const sendBtn = document.getElementById('sendBtn');
+
+function openChat(){ chatWindow.classList.add('open'); chatWindow.setAttribute('aria-hidden','false'); chatToggle.setAttribute('aria-pressed','true'); sidebar.classList.remove('open'); sidebar.setAttribute('aria-hidden','true'); setTimeout(()=> chatInput.focus(), 260); }
+function closeChat(){ chatWindow.classList.remove('open'); chatWindow.setAttribute('aria-hidden','true'); chatToggle.setAttribute('aria-pressed','false'); }
+// پیام خوش‌آمدگویی خودکار پس از باز شدن چت
+function autoWelcome(){
+  if (chatBody && chatBody.children.length === 0) {
+    appendMessage('سلام 👋\nچطور می‌تونم کمکت کنم؟','bot');
+  }
+}
+
+chatToggle.addEventListener('click', ()=> {
+  if (!chatWindow.classList.contains('open')) {
+    openChat();
+    setTimeout(autoWelcome, 420);
+  } else {
+    closeChat();
+  }
+});
+
+/* append message */
+function appendMessage(text, who='bot', opts={}){ const div=document.createElement('div'); div.className='msg '+(who==='user'?'user':'bot'); if (opts.rawHTML) div.innerHTML = text; else div.textContent = text; chatBody.appendChild(div); chatBody.scrollTop = chatBody.scrollHeight; return div; }
+function showTyping(){ const wrap=document.createElement('div'); wrap.className='msg bot'; const t=document.createElement('div'); t.className='typing'; t.innerHTML='<span class="dot"></span><span class="dot"></span><span class="dot"></span>'; wrap.appendChild(t); chatBody.appendChild(wrap); chatBody.scrollTop = chatBody.scrollHeight; return wrap; }
+function clearChat(){ chatBody.innerHTML = ''; }
+
+/* system prompts */
+const SYSTEM_PROMPTS = {
+  "ساده و رسمی": "شما یک دستیار رسمی و مختصر هستید. پاسخ‌ها مودبانه، روشن و حرفه‌ای باشند. فارسی پاسخ بده.",
+  "بازیگوش": "شما دستیار بازیگوشی هستید. از طنز و ایموجی استفاده کن، لحن سبک و شاد باشه. فارسی پاسخ بده.",
+  "صمیمی": "شما دستیار صمیمی و همراه هستید. لحن دوستانه باشد و کمک‌کننده. فارسی پاسخ بده.",
+  "روانشناس": "شما نقش شنونده و راهنمای روانشناسی دارید؛ همدلانه و با سوالات باز پاسخ بده. فارسی پاسخ بده.",
+  "شاخ": "لحن قوی، مستقیم و با اعتمادبه‌نفس. پاسخ‌ها کوتاه و محکم باشند. فارسی پاسخ بده."
+};
+
+/* خواندن API Key از MANUAL_API_KEY (که باید دستی در کد قرار گیرد) */
+function getSavedApiKey(){
+  // اگر MANUAL_API_KEY پر شده بود از آن استفاده می‌کنیم، در غیر این صورت null برمی‌گردانیم تا fallback لوکال فعال شود.
+  try {
+    if (typeof MANUAL_API_KEY === 'string' && MANUAL_API_KEY.trim().length > 0) return MANUAL_API_KEY.trim();
+  } catch(e){}
+  return null;
+}
+
+/* تماس به OpenAI — مدل: MODEL_NAME
+   توجه: چون کلید در کد (MANUAL_API_KEY) قرار می‌گیرد، حتماً در محیط عمومی این کار انجام نده و از سرور استفاده کن. */
+async function callOpenAI(userMessage){
+  const API_KEY = getSavedApiKey();
+  if (!API_KEY) return null; // اگر کلید نیست، از fallback محلی استفاده می‌کنیم
+
+  try {
+    const payload = {
+      model: MODEL_NAME,
+      messages: [
+        {role:"system", content: SYSTEM_PROMPTS[botMode] || SYSTEM_PROMPTS["ساده و رسمی"]},
+        {role:"user", content: userMessage}
+      ],
+      max_tokens: 900,
+      temperature: 0.7
+    };
+    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type":"application/json",
+        "Authorization":"Bearer " + API_KEY
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok){
+      const txt = await res.text();
+      console.error('OpenAI error:', res.status, txt);
+      return `خطا در تماس با OpenAI: ${res.status}`;
+    }
+    const data = await res.json();
+    const reply = data.choices?.[0]?.message?.content || null;
+    return reply;
+  } catch (err){
+    console.error(err);
+    return `خطا در تماس با OpenAI: ${err.message}`;
+  }
+}
+
+/* fallback لوکال (وقتی API Key موجود نیست یا خطا شد) */
+function localReply(userText){
+  const t = userText.trim();
+  switch(botMode){
+    case 'ساده و رسمی': return `متشکرم. "${t}" دریافت شد؛ به زودی پاسخ رسمی ارائه می‌شود.`;
+    case 'بازیگوش': return `اوهو! "${t}"؟ 😜 همین الان یه چیز بانمک می‌سازم!`;
+    case 'صمیمی': return `باشه رفیق! "${t}" رو دیدم 😉 الان یک پیشنهاد می‌دم.`;
+    case 'روانشناس': return `می‌شنومت — "${t}" ممکنه نمایانگر یه احساس باشه. دوست داری بیشتر بگی؟`;
+    case 'شاخ': return `خب؟ "${t}"؟ ساده‌ست — من راهشو می‌گم 😎`;
+    default: return t;
+  }
+}
+
+
+function createTinySnowflake() {
+  const neonLogo = document.getElementById('neonLogo');
+  if (!neonLogo) return;
+  const rect = neonLogo.getBoundingClientRect();
+  const snow = document.createElement('span');
+  snow.textContent = '❄️';
+  // اندازه خیلی کوچک
+  const size = 5 + Math.random() * 4;
+  snow.style.position = 'fixed';
+  snow.style.zIndex = 2222;
+  // شروع تصادفی افقی فقط روی لوگو
+  const left = rect.left + Math.random() * rect.width;
+  snow.style.left = left + 'px';
+  snow.style.top = (rect.top - 10) + 'px';
+  snow.style.fontSize = size + 'px';
+  snow.style.opacity = 0.95;
+  snow.style.color = '#fff';
+  snow.style.pointerEvents = 'none';
+
+  document.body.appendChild(snow);
+
+  const fallDistance = rect.height + 10 + Math.random() * 6;
+  const duration = 950 + Math.random() * 500;
+
+  let start = null;
+  function animate(ts) {
+    if (!start) start = ts;
+    const progress = (ts - start) / duration;
+    if (progress > 1) {
+      snow.remove();
+      return;
+    }
+    // حرکت عمودی
+    snow.style.top = (rect.top - 10 + fallDistance * progress) + 'px';
+    // محو شدن تدریجی (opacity)
+    snow.style.opacity = 0.95 - progress * 0.95;
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+}
+
+// هر 80ms یک برف کوچک روی لوگو
+setInterval(createTinySnowflake, 80);
+
+
+/* ارسال پیام */
+let replyTimer = null;
+async function sendMessage(){
+  if (!botActive){ appendMessage('⚠️ ربات خاموش است. پنل را باز کن و روشنش کن.','bot'); return; }
+  const txt = chatInput.value.trim();
+  if (!txt) return;
+  appendMessage(txt,'user');
+  chatInput.value = '';
+  const typingEl = showTyping();
+
+  let baseDelay = 700;
+  switch(botMode){ case 'ساده و رسمی': baseDelay=700; break; case 'بازیگوش': baseDelay=450; break; case 'صمیمی': baseDelay=650; break; case 'روانشناس': baseDelay=1100; break; case 'شاخ': baseDelay=650; break; }
+  const delay = baseDelay + Math.floor(Math.random()*260);
+
+  clearTimeout(replyTimer);
+  replyTimer = setTimeout(async ()=>{
+    let replyText = null;
+    try {
+      const fromApi = await callOpenAI(txt);
+      if (fromApi) replyText = fromApi;
+      else replyText = localReply(txt);
+    } catch (e){
+      replyText = localReply(txt);
+    }
+
+    typingEl.remove();
+    const botDiv = document.createElement('div'); botDiv.className='msg bot'; chatBody.appendChild(botDiv);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    let i=0;
+    const typingSpeed = Math.max(6, 18 - Math.floor(delay/220));
+    const writer = setInterval(()=> {
+      i++; botDiv.textContent = replyText.slice(0,i); chatBody.scrollTop = chatBody.scrollHeight;
+      if (i >= replyText.length) clearInterval(writer);
+    }, typingSpeed);
+  }, delay);
+}
+sendBtn.addEventListener('click', sendMessage);
+chatInput.addEventListener('keydown', (e)=> { if (e.key === 'Enter') sendMessage(); });
+
+/* toast helper */
+function toast(text){
+  const el = document.createElement('div');
+  el.style.position='fixed'; el.style.right='24px'; el.style.bottom='96px';
+  el.style.padding='8px 12px'; el.style.background='linear-gradient(90deg, rgba(0,191,255,0.12), rgba(179,0,255,0.12))';
+  el.style.border='1px solid rgba(255,255,255,0.03)'; el.style.borderRadius='8px'; el.style.color='#eaf4ff';
+  el.style.zIndex=9999; el.style.fontWeight=700; el.textContent=text;
+  document.body.appendChild(el); setTimeout(()=> el.style.opacity='0', 1800); setTimeout(()=> el.remove(), 2200);
+}
+
+/* init from storage */
+(function init(){
+  // font
+  const savedFont = localStorage.getItem(LS_FONT_KEY) || '';
+  if (savedFont) { fontSelectModal.value = savedFont; applyFont(savedFont); }
+  // mode
+  const savedMode = localStorage.getItem(LS_MODE_KEY) || botMode;
+  botMode = savedMode; if (modeSelect) modeSelect.value = savedMode;
+  // init admin panel values
+  initAdminPanel();
+  // close chat by default
+  closeChat();
+})();
+
+
+(function fancyNeonBlink(){
+  const neon = document.getElementById('neonLogo');
+  if(!neon) return;
+  // افکت چشمک زدن: گاهی شفافیت خیلی کم یا زیاد می‌شود
+  function blink(){
+    neon.style.transition = 'opacity 0.15s cubic-bezier(.4,.2,.8,1)';
+    neon.style.opacity = '0.45';
+    setTimeout(()=>{
+      neon.style.opacity = '1';
+    }, 190 + Math.floor(Math.random()*180));
+  }
+  // هرچند ثانیه یکبار چشمک بزند
+  setInterval(blink, 1100 + Math.random()*1300);
+})();
+
+document.getElementById('closeChatBtn').onclick = function() {
+  document.getElementById('chatWindow').classList.remove('open');
+  document.getElementById('chatWindow').setAttribute('aria-hidden','true');
+  document.getElementById('chatToggle').setAttribute('aria-pressed','false');
+};
+</script>
+
+</body>
+</html>
